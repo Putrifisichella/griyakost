@@ -5,17 +5,19 @@
 @source '../views/**/*.blade.php';
 
 @theme {
-    --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-serif: 'Lora', ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
 
-    --color-gk-bg: #F4F3EF;
+    --color-gk-bg: #F6F4EF;
+    --color-gk-stone: #ECE8DF;
     --color-gk-surface: #FFFFFF;
-    --color-gk-border: #E6E4DF;
-    --color-gk-navy: #1E263D;
-    --color-gk-navy-light: #2D3856;
-    --color-gk-muted: #646A7A;
+    --color-gk-border: #E3DFD6;
+    --color-gk-navy: #1B2338;
+    --color-gk-navy-light: #2B3654;
+    --color-gk-muted: #5F6677;
     --color-gk-brick: #8B2620;
-    --color-gk-brick-hover: #731E19;
+    --color-gk-brick-hover: #711D18;
     --color-gk-brick-soft: #FDF2F1;
     --color-gk-gold: #9C6B3B;
 }
@@ -29,5 +31,10 @@
         background-color: var(--color-gk-bg);
         color: var(--color-gk-navy);
         font-family: var(--font-sans);
+        text-rendering: optimizeLegibility;
     }
+}
+
+.tabular-nums {
+    font-variant-numeric: tabular-nums;
 }

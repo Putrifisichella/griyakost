@@ -5,49 +5,55 @@
     $isLogin = request()->routeIs('login');
 @endphp
 
-<header class="sticky top-0 z-50 border-b border-[#E6E4DF] bg-white/95 backdrop-blur-sm">
-    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:h-[72px] sm:px-6 lg:px-8">
+<header class="sticky top-0 z-50 border-b border-[#E3DFD6]/90 bg-[#FFFFFF]/90 backdrop-blur-md">
+    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:h-[74px] sm:px-6 lg:px-8">
         {{-- Logo --}}
-        <a href="{{ route('home') }}" class="flex shrink-0 items-center gap-2 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B2620]/40">
-            <img
-                src="{{ asset('storage/logo-griyakos.png') }}"
-                alt="GriyaKost"
-                class="h-9 w-auto object-contain sm:h-10"
-            >
+        <a
+            href="{{ route('home') }}"
+            class="flex shrink-0 items-center rounded-xl py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B2620]/40"
+        >
+            <x-brand-logo size="md" />
         </a>
 
         {{-- Desktop Navigation --}}
-        <nav class="hidden items-center gap-1 md:flex" aria-label="Navigasi Utama">
+        <nav class="hidden items-center gap-1.5 md:flex" aria-label="Navigasi Utama">
             <a
                 href="{{ route('home') }}"
-                class="rounded-lg px-4 py-2 text-sm font-medium transition-colors {{ $isHome ? 'bg-[#FDF2F1] font-semibold text-[#8B2620]' : 'text-[#646A7A] hover:bg-[#F4F3EF] hover:text-[#1E263D]' }}"
+                class="rounded-full px-4 py-2 text-sm font-medium transition-all {{ $isHome ? 'bg-[#FDF2F1] font-semibold text-[#8B2620]' : 'text-[#5F6677] hover:bg-[#ECE8DF]/60 hover:text-[#1B2338]' }}"
             >
                 Beranda
             </a>
 
             <a
                 href="{{ route('website.properties.index') }}"
-                class="rounded-lg px-4 py-2 text-sm font-medium transition-colors {{ $isProperties ? 'bg-[#FDF2F1] font-semibold text-[#8B2620]' : 'text-[#646A7A] hover:bg-[#F4F3EF] hover:text-[#1E263D]' }}"
+                class="rounded-full px-4 py-2 text-sm font-medium transition-all {{ $isProperties ? 'bg-[#FDF2F1] font-semibold text-[#8B2620]' : 'text-[#5F6677] hover:bg-[#ECE8DF]/60 hover:text-[#1B2338]' }}"
             >
                 Daftar Kost
+            </a>
+
+            <a
+                href="{{ route('website.rental-applications.create') }}"
+                class="rounded-full px-4 py-2 text-sm font-medium transition-all {{ $isApply ? 'bg-[#FDF2F1] font-semibold text-[#8B2620]' : 'text-[#5F6677] hover:bg-[#ECE8DF]/60 hover:text-[#1B2338]' }}"
+            >
+                Ajukan Sewa
             </a>
         </nav>
 
         {{-- Desktop Auth / CTA Actions --}}
-        <div class="hidden items-center gap-3 md:flex">
+        <div class="hidden items-center gap-2.5 md:flex">
             @auth
                 <a
                     href="{{ auth()->user()->role === 'admin' ? route('admin.dashboard') : route('tenant.dashboard') }}"
-                    class="rounded-lg border border-[#1E263D]/20 px-4 py-2 text-sm font-semibold text-[#1E263D] transition-colors hover:border-[#8B2620] hover:text-[#8B2620]"
+                    class="inline-flex items-center gap-2 rounded-xl border border-[#1B2338]/15 bg-white px-4 py-2 text-sm font-semibold text-[#1B2338] shadow-2xs transition-all hover:border-[#8B2620] hover:text-[#8B2620]"
                 >
-                    {{ auth()->user()->role === 'admin' ? 'Dashboard Admin' : 'Dashboard Penghuni' }}
+                    <span>{{ auth()->user()->role === 'admin' ? 'Dashboard Admin' : 'Dashboard Penghuni' }}</span>
                 </a>
 
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button
                         type="submit"
-                        class="cursor-pointer rounded-lg bg-[#8B2620] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#731E19]"
+                        class="cursor-pointer rounded-xl bg-[#8B2620] px-4 py-2 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#711D18]"
                     >
                         Keluar
                     </button>
@@ -55,16 +61,19 @@
             @else
                 <a
                     href="{{ route('login') }}"
-                    class="rounded-lg border px-4 py-2 text-sm font-semibold transition-colors {{ $isLogin ? 'border-[#8B2620] bg-[#FDF2F1] text-[#8B2620]' : 'border-[#1E263D]/25 text-[#1E263D] hover:border-[#8B2620] hover:text-[#8B2620]' }}"
+                    class="rounded-xl border px-4 py-2 text-sm font-semibold transition-all {{ $isLogin ? 'border-[#8B2620] bg-[#FDF2F1] text-[#8B2620]' : 'border-[#E3DFD6] bg-white text-[#1B2338] hover:border-[#1B2338]/35' }}"
                 >
                     Masuk
                 </a>
 
                 <a
                     href="{{ route('website.rental-applications.create') }}"
-                    class="rounded-lg px-4 py-2 text-sm font-semibold text-white transition-colors {{ $isApply ? 'bg-[#731E19]' : 'bg-[#8B2620] hover:bg-[#731E19]' }}"
+                    class="inline-flex items-center gap-1.5 rounded-xl bg-[#8B2620] px-4 py-2 text-sm font-semibold text-white shadow-xs transition-all hover:bg-[#711D18]"
                 >
-                    Daftar
+                    <span>Daftar</span>
+                    <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-6-6 6 6-6 6"/>
+                    </svg>
                 </a>
             @endauth
         </div>
@@ -76,7 +85,7 @@
             aria-controls="mobile-menu"
             aria-expanded="false"
             aria-label="Buka menu navigasi"
-            class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#E6E4DF] text-[#1E263D] transition-colors hover:bg-[#F4F3EF] md:hidden"
+            class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E3DFD6] bg-white text-[#1B2338] transition-colors hover:bg-[#F6F4EF] md:hidden"
         >
             <svg id="mobile-menu-icon-open" class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
@@ -88,28 +97,35 @@
     </div>
 
     {{-- Mobile Menu Panel --}}
-    <div id="mobile-menu" class="hidden border-t border-[#E6E4DF] bg-white px-4 pb-5 pt-3 md:hidden">
+    <div id="mobile-menu" class="hidden border-t border-[#E3DFD6] bg-white px-4 pb-5 pt-3 md:hidden">
         <nav class="flex flex-col gap-1" aria-label="Navigasi Mobile">
             <a
                 href="{{ route('home') }}"
-                class="rounded-lg px-3.5 py-2.5 text-sm font-medium transition-colors {{ $isHome ? 'bg-[#FDF2F1] font-semibold text-[#8B2620]' : 'text-[#646A7A] hover:bg-[#F4F3EF] hover:text-[#1E263D]' }}"
+                class="rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors {{ $isHome ? 'bg-[#FDF2F1] font-semibold text-[#8B2620]' : 'text-[#5F6677] hover:bg-[#F6F4EF] hover:text-[#1B2338]' }}"
             >
                 Beranda
             </a>
 
             <a
                 href="{{ route('website.properties.index') }}"
-                class="rounded-lg px-3.5 py-2.5 text-sm font-medium transition-colors {{ $isProperties ? 'bg-[#FDF2F1] font-semibold text-[#8B2620]' : 'text-[#646A7A] hover:bg-[#F4F3EF] hover:text-[#1E263D]' }}"
+                class="rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors {{ $isProperties ? 'bg-[#FDF2F1] font-semibold text-[#8B2620]' : 'text-[#5F6677] hover:bg-[#F6F4EF] hover:text-[#1B2338]' }}"
             >
                 Daftar Kost
             </a>
+
+            <a
+                href="{{ route('website.rental-applications.create') }}"
+                class="rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors {{ $isApply ? 'bg-[#FDF2F1] font-semibold text-[#8B2620]' : 'text-[#5F6677] hover:bg-[#F6F4EF] hover:text-[#1B2338]' }}"
+            >
+                Ajukan Sewa
+            </a>
         </nav>
 
-        <div class="mt-3 flex flex-col gap-2 border-t border-[#E6E4DF] pt-3">
+        <div class="mt-3 flex flex-col gap-2 border-t border-[#E3DFD6] pt-3">
             @auth
                 <a
                     href="{{ auth()->user()->role === 'admin' ? route('admin.dashboard') : route('tenant.dashboard') }}"
-                    class="w-full rounded-lg border border-[#1E263D]/25 px-4 py-2.5 text-center text-sm font-semibold text-[#1E263D]"
+                    class="w-full rounded-xl border border-[#1B2338]/20 px-4 py-2.5 text-center text-sm font-semibold text-[#1B2338]"
                 >
                     {{ auth()->user()->role === 'admin' ? 'Dashboard Admin' : 'Dashboard Penghuni' }}
                 </a>
@@ -118,7 +134,7 @@
                     @csrf
                     <button
                         type="submit"
-                        class="w-full rounded-lg bg-[#8B2620] px-4 py-2.5 text-center text-sm font-semibold text-white"
+                        class="w-full rounded-xl bg-[#8B2620] px-4 py-2.5 text-center text-sm font-semibold text-white"
                     >
                         Keluar
                     </button>
@@ -126,14 +142,14 @@
             @else
                 <a
                     href="{{ route('login') }}"
-                    class="w-full rounded-lg border border-[#1E263D]/25 px-4 py-2.5 text-center text-sm font-semibold text-[#1E263D] transition-colors hover:border-[#8B2620] hover:text-[#8B2620]"
+                    class="w-full rounded-xl border border-[#E3DFD6] px-4 py-2.5 text-center text-sm font-semibold text-[#1B2338] transition-colors hover:border-[#8B2620] hover:text-[#8B2620]"
                 >
                     Masuk
                 </a>
 
                 <a
                     href="{{ route('website.rental-applications.create') }}"
-                    class="w-full rounded-lg bg-[#8B2620] px-4 py-2.5 text-center text-sm font-semibold text-white transition-colors hover:bg-[#731E19]"
+                    class="w-full rounded-xl bg-[#8B2620] px-4 py-2.5 text-center text-sm font-semibold text-white transition-colors hover:bg-[#711D18]"
                 >
                     Daftar
                 </a>

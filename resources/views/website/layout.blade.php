@@ -14,7 +14,7 @@
     @stack('styles')
 </head>
 
-<body class="flex min-h-screen flex-col overflow-x-hidden bg-[#F4F3EF] text-[#1E263D] antialiased">
+<body class="flex min-h-screen flex-col overflow-x-hidden bg-[#F6F4EF] text-[#1B2338] antialiased selection:bg-[#8B2620]/15 selection:text-[#8B2620]">
 
     <x-navbar />
 

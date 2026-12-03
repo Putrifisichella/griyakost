@@ -84,7 +84,13 @@ class RentalApplicationController extends Controller
             'admin_notes' => ['nullable', 'string', 'max:1000'],
         ]);
 
-        $room = Room::query()->findOrFail($validated['room_id']);
+        $room = Room::query()->with('roomType')->findOrFail($validated['room_id']);
+
+        if ($room->roomType?->property_id !== $application->property_id) {
+            return back()
+                ->withInput()
+                ->with('error', 'Kamar yang dipilih tidak sesuai dengan properti pada pengajuan ini.');
+        }
 
         if (! $room->isAvailable()) {
             return back()

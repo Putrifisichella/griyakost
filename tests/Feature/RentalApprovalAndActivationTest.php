@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\AccountInvitation;
+use App\Models\Bill;
 use App\Models\Property;
 use App\Models\RentalApplication;
 use App\Models\Room;
@@ -84,11 +85,10 @@ class RentalApprovalAndActivationTest extends TestCase
             'status' => 'active',
         ]);
 
-        $this->assertDatabaseHas('bills', [
-            'due_date' => '2026-12-05',
-            'amount' => $roomType->monthly_price,
-            'status' => 'unpaid',
-        ]);
+        $bill = Bill::query()->firstOrFail();
+        $this->assertSame('2026-12-05', $bill->due_date->toDateString());
+        $this->assertSame((int) $roomType->monthly_price, $bill->amount);
+        $this->assertSame('unpaid', $bill->status);
 
         // Room availability on public page should drop from 4 to 3
         $this->assertSame(3, $roomType->fresh()->availableRoomsCount());

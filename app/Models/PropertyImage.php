@@ -36,4 +36,18 @@ class PropertyImage extends Model
     {
         return $this->belongsTo(Property::class);
     }
+
+    /**
+     * URL publik foto yang aman untuk root domain maupun subdirektori.
+     */
+    public function publicUrl(): string
+    {
+        $path = ltrim((string) $this->image_path, '/');
+
+        if (str_starts_with($path, 'http://') || str_starts_with($path, 'https://')) {
+            return $path;
+        }
+
+        return asset('storage/' . $path);
+    }
 }
